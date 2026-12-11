@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بوابة الطلاب — معهد الألسن العالي</title>
+<meta name="description" content="بوابة الطلاب الرسمية لمعهد الألسن العالي — دخول الطلاب وأعضاء هيئة التدريس إلى النتائج والجداول والخدمات الأكاديمية.">
+<meta name="theme-color" content="#08080a">
+<meta property="og:title" content="بوابة الطلاب — معهد الألسن العالي">
+<meta property="og:description" content="تسجيل الدخول إلى بوابة معهد الألسن العالي: النتائج، الجداول، شؤون الطلاب.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0d'/%3E%3Cpath d='M21 47V31a11 11 0 0 1 22 0v16' fill='none' stroke='%23c9a54a' stroke-width='2.4'/%3E%3Cpath d='M32 20l1.9 4.1 4.5.6-3.3 3.1.8 4.4-3.9-2.2-3.9 2.2.8-4.4-3.3-3.1 4.5-.6z' fill='%23e6cf93'/%3E%3Cpath d='M17 51h30' stroke='%23c9a54a' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="bg-1.jpg" imagesrcset="bg-1-sm.jpg 900w, bg-1.jpg 1800w" imagesizes="100vw">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --ink:#08080a;
+    --gold:#c9a54a;
+    --gold-hi:#edd9a0;
+    --cream:#f8f4ea;
+    --dim:#b7b0a2;
+    --line:rgba(201,165,74,.22);
+    --inset:18px;
+    --pad:clamp(14px,3vw,46px);
+  }
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--ink);color:var(--cream);
+    font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+    font-weight:400;-webkit-font-smoothing:antialiased;
+    min-height:100svh;overflow-x:hidden;
+  }
+  .stage{
+    position:fixed;inset:var(--inset);z-index:0;overflow:hidden;border-radius:26px;
+    box-shadow:0 0 0 1px rgba(201,165,74,.18), 0 30px 90px rgba(0,0,0,.8);
+    background:#0b0b0d;
+  }
+  .slide{position:absolute;inset:0;opacity:0;transition:opacity 1600ms cubic-bezier(.4,0,.2,1)}
+  .slide.is-active{opacity:1}
+  .slide img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.05);animation:kb 30s ease-in-out infinite alternate}
+  .slide:nth-child(2) img{animation-duration:38s}
+  .slide:nth-child(3) img{animation-duration:33s}
+  @keyframes kb{from{transform:scale(1.05) translate3d(0,0,0)}to{transform:scale(1.15) translate3d(-1.4%,-1.6%,0)}}
+  .veil{
+    position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(180deg,rgba(6,6,8,.72) 0%,rgba(6,6,8,.42) 34%,rgba(6,6,8,.6) 70%,rgba(6,6,8,.93) 100%),
+      radial-gradient(130% 95% at 50% 45%,rgba(6,6,8,.06),rgba(6,6,8,.7) 100%);
+  }
+  .veil::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(8,8,10,.7) 0%,rgba(8,8,10,.16) 46%,rgba(8,8,10,0) 68%)}
+  /* ---------- shell ---------- */
+  .shell{
+    position:relative;z-index:2;min-height:100svh;max-width:1440px;margin:0 auto;
+    display:grid;grid-template-rows:auto 1fr auto;
+    padding:calc(var(--inset) + var(--pad)) calc(var(--inset) + var(--pad)) calc(var(--inset) + 8px);
+  }
+  .masthead{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:13px}
+  .emblem{width:54px;height:54px;flex:0 0 auto;filter:drop-shadow(0 6px 14px rgba(201,165,74,.22))}
+  .brand-text{display:flex;flex-direction:column;gap:3px;line-height:1.15}
+  .brand-kicker{font-size:11.5px;letter-spacing:.14em;color:var(--gold);font-weight:500}
+  .brand-name{font-family:'Amiri',serif;font-size:clamp(21px,2.3vw,28px);font-weight:700;letter-spacing:0;margin:0}
+  .brand-latin{font-size:9.5px;letter-spacing:.34em;color:#8e8779;text-transform:uppercase;direction:ltr}
+  .stamp{
+    text-align:left;border:1px solid rgba(201,165,74,.24);border-radius:12px;
+    padding:9px 14px;background:rgba(10,10,12,.42);backdrop-filter:blur(8px);
+    display:flex;flex-direction:column;gap:3px;min-width:150px
+  }
+  .stamp b{font-weight:500;font-size:12.5px;color:#e9e2d2;letter-spacing:.01em}
+  .stamp span{font-size:11.5px;color:#a49d8e;display:flex;align-items:center;gap:6px}
+  .dot{width:6px;height:6px;border-radius:50%;background:#63c08a;box-shadow:0 0 0 3px rgba(99,192,138,.16);display:inline-block}
+
+  /* ---------- main ---------- */
+  .main{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,412px);
+    align-items:center;gap:clamp(24px,5vw,76px);padding:clamp(22px,4vh,52px) 0;
+  }
+  .intro{max-width:520px}
+  .intro-rule{width:56px;height:2px;background:linear-gradient(90deg,var(--gold),transparent);margin-bottom:18px}
+  .intro h1{
+    font-family:'Amiri',serif;font-weight:700;margin:0 0 12px;
+    font-size:clamp(30px,4.2vw,50px);line-height:1.22;letter-spacing:0;
+    text-shadow:0 2px 26px rgba(0,0,0,.55)
+  }
+  .intro h1 em{font-style:normal;color:var(--gold-hi)}
+  .intro p{margin:0 0 20px;font-size:clamp(13.5px,1.15vw,15.5px);line-height:1.95;color:#cfc8ba;font-weight:300;max-width:46ch}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 22px;padding:0;list-style:none}
+  .chips li{
+    font-size:11.5px;color:#d8d1c2;padding:6px 11px;border-radius:999px;
+    border:1px solid rgba(201,165,74,.24);background:rgba(12,12,14,.5);white-space:nowrap
+  }
+  .intro-meta{display:flex;align-items:center;gap:10px;font-size:12px;color:#a49d8e}
+  .intro-meta .sep{width:3px;height:3px;border-radius:50%;background:#5d574c}
+
+  /* ---------- login card ---------- */
+  .card{
+    position:relative;border-radius:20px;padding:26px 24px 22px;
+    background:linear-gradient(180deg,rgba(16,16,19,.9),rgba(9,9,11,.94));
+    border:1px solid rgba(201,165,74,.26);
+    box-shadow:0 26px 70px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.05);
+    backdrop-filter:blur(20px) saturate(130%);
+  }
+  .card::before{
+    content:"";position:absolute;inset:0 0 auto;height:2px;border-radius:20px 20px 0 0;
+    background:linear-gradient(90deg,transparent,rgba(201,165,74,.85),transparent)
+  }
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+  .card-eyebrow{font-size:10.5px;letter-spacing:.2em;color:var(--gold);font-weight:500}
+  .card-badge{font-size:10px;color:#9d9688;border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:3px 7px}
+  .card h2{margin:0 0 6px;font-family:'Amiri',serif;font-size:25px;font-weight:700}
+  .card-sub{margin:0 0 18px;font-size:12.5px;color:#a29b8d;line-height:1.7}
+
+  .tabs{display:flex;gap:4px;padding:4px;border-radius:11px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);margin-bottom:16px}
+  .tab{
+    flex:1;appearance:none;border:0;background:transparent;color:#a8a192;font-family:inherit;font-size:12.5px;
+    padding:9px 6px;border-radius:8px;cursor:pointer;transition:background .18s,color .18s;font-weight:500
+  }
+  .tab[aria-selected="true"]{background:linear-gradient(180deg,rgba(201,165,74,.22),rgba(201,165,74,.1));color:#f0e3bd;box-shadow:inset 0 0 0 1px rgba(201,165,74,.32)}
+
+  .field{margin-bottom:13px}
+  .field label{display:block;font-size:12px;color:#c6bfb0;margin-bottom:6px;font-weight:500}
+  .control{position:relative;display:flex;align-items:center}
+  .control .ico{position:absolute;inset-inline-start:14px;width:17px;height:17px;color:#7f7a6e;pointer-events:none;transition:color .18s}
+  .control input{
+    width:100%;height:50px;padding:0 44px 0 44px;border-radius:11px;
+    background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.11);
+    color:#f4efe2;font-family:inherit;font-size:14px;outline:none;
+    transition:border-color .18s,box-shadow .18s,background .18s;
+  }
+  .control input::placeholder{color:#6f6a5f;font-size:13px}
+  .control input:focus{border-color:rgba(201,165,74,.75);background:rgba(255,255,255,.06);box-shadow:0 0 0 3px rgba(201,165,74,.13)}
+  .control input:focus ~ .ico,.control:focus-within .ico{color:var(--gold)}
+  .control input[dir="ltr"]{text-align:left}
+  .control.has-error input{border-color:rgba(224,122,102,.75);box-shadow:0 0 0 3px rgba(224,122,102,.12)}
+  .eye{
+    position:absolute;inset-inline-end:8px;width:34px;height:34px;display:grid;place-items:center;
+    border:0;border-radius:8px;background:transparent;color:#8b8577;cursor:pointer;transition:color .18s,background .18s
+  }
+  .eye:hover{color:var(--gold-hi);background:rgba(255,255,255,.05)}
+  .eye svg{width:18px;height:18px}
+  .err{display:none;font-size:11.5px;color:#f0927f;margin-top:5px}
+  .field.invalid .err{display:block}
+
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 16px}
+  .check{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#b9b2a3;cursor:pointer;user-select:none}
+  .check input{appearance:none;width:16px;height:16px;border-radius:4px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);cursor:pointer;position:relative;transition:.18s;margin:0}
+  .check input:checked{background:linear-gradient(180deg,#e6cf93,#c9a54a);border-color:#c9a54a}
+  .check input:checked::after{content:"";position:absolute;inset-inline-start:5px;top:2px;width:4px;height:8px;border:solid #17130a;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+  .link{
+    appearance:none;border:0;background:none;font-family:inherit;font-size:12.5px;color:var(--gold);
+    cursor:pointer;padding:0;text-decoration:none;border-bottom:1px solid rgba(201,165,74,.32);padding-bottom:1px
+  }
+  .link:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
+
+  .submit{
+    width:100%;height:52px;border:0;border-radius:11px;cursor:pointer;font-family:inherit;
+    font-size:14.5px;font-weight:700;letter-spacing:.01em;color:#191308;
+    background:linear-gradient(180deg,#f0dcab,#c9a54a 62%,#b08f3c);
+    box-shadow:0 10px 26px rgba(201,165,74,.24), inset 0 1px 0 rgba(255,255,255,.5);
+    display:flex;align-items:center;justify-content:center;gap:9px;transition:transform .14s,box-shadow .2s,filter .2s
+  }
+  .submit:hover{filter:brightness(1.05);box-shadow:0 14px 32px rgba(201,165,74,.32)}
+  .submit:active{transform:translateY(1px)}
+  .submit[disabled]{opacity:.75;cursor:progress}
+  .submit svg{width:16px;height:16px}
+  .spinner{width:16px;height:16px;border-radius:50%;border:2px solid rgba(25,19,8,.28);border-top-color:#191308;animation:spin .7s linear infinite;display:none}
+  .submit.loading .spinner{display:block}
+  .submit.loading .arrow{display:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .hint{display:flex;align-items:flex-start;gap:8px;margin-top:14px;font-size:11.5px;line-height:1.7;color:#8f897b}
+  .hint svg{width:14px;height:14px;flex:0 0 auto;margin-top:2px;color:#7d7768}
+  .note{
+    margin-top:12px;font-size:11.5px;line-height:1.7;color:#e7c98d;
+    background:rgba(201,165,74,.09);border:1px solid rgba(201,165,74,.22);border-radius:9px;padding:9px 11px;display:none
+  }
+  .note.show{display:block}
+
+  /* ---------- success ---------- */
+  .done{display:none;text-align:center;padding:14px 4px 6px}
+  .card.is-done form,.card.is-done .tabs,.card.is-done .card-sub{display:none}
+  .card.is-done .done{display:block}
+  .done-ring{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:rgba(99,192,138,.12);border:1px solid rgba(99,192,138,.4)}
+  .done-ring svg{width:28px;height:28px;color:#7fd3a1}
+  .done h3{margin:0 0 6px;font-family:'Amiri',serif;font-size:21px}
+  .done p{margin:0 0 16px;font-size:12.5px;color:#a29b8d;line-height:1.8}
+  .ghost{
+    appearance:none;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#ddd6c6;
+    font-family:inherit;font-size:12.5px;padding:10px 18px;border-radius:9px;cursor:pointer
+  }
+  .ghost:hover{border-color:rgba(201,165,74,.5);color:var(--gold-hi)}
+
+  /* ---------- footer ---------- */
+  .foot{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    padding-top:14px;border-top:1px solid rgba(255,255,255,.08);font-size:11px;color:#8b8578
+  }
+  .foot-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .foot .sep{width:3px;height:3px;border-radius:50%;background:#4f4a41}
+  .foot a{color:#a49d8e;text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.2)}
+  .foot a:hover{color:var(--gold-hi)}
+  .foot .ver{color:#6f6a5f;direction:ltr;font-size:10.5px;letter-spacing:.06em}
+
+  /* ---------- dialog ---------- */
+  dialog{
+    border:1px solid rgba(201,165,74,.3);border-radius:16px;padding:0;max-width:min(430px,92vw);
+    background:linear-gradient(180deg,#141417,#0b0b0d);color:var(--cream);
+    box-shadow:0 30px 80px rgba(0,0,0,.7);font-family:inherit
+  }
+  dialog::backdrop{background:rgba(4,4,6,.72);backdrop-filter:blur(3px)}
+  .dlg-body{padding:22px 22px 18px}
+  .dlg-body h3{margin:0 0 8px;font-family:'Amiri',serif;font-size:20px}
+  .dlg-body p{margin:0 0 16px;font-size:12.5px;color:#a9a294;line-height:1.85}
+  .dlg-actions{display:flex;gap:8px;justify-content:flex-start}
+  .dlg-close{position:absolute;inset-inline-end:10px;top:10px;width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:#8b8578;cursor:pointer;font-size:18px;line-height:1}
+  .dlg-close:hover{background:rgba(255,255,255,.06);color:#fff}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1040px){
+    .main{grid-template-columns:1fr;gap:26px;justify-items:stretch}
+    .intro{max-width:none}
+    .intro p{max-width:none}
+    .card{max-width:460px;width:100%;margin-inline:auto}
+  }
+  @media (max-width:720px){
+    :root{--inset:9px;--pad:15px}
+    .stage{border-radius:18px}
+    .shell{padding:calc(var(--inset) + 16px) calc(var(--inset) + 16px) calc(var(--inset) + 6px)}
+    .emblem{width:44px;height:44px}
+    .stamp{display:none}
+    .main{padding:16px 0 12px;gap:18px}
+    .intro h1{font-size:27px;margin-bottom:8px}
+    .intro p{font-size:12.5px;line-height:1.85;margin-bottom:12px}
+    .chips{margin-bottom:10px}
+    .chips li{font-size:10.5px;padding:5px 9px}
+    .intro-meta{font-size:11px}
+    .card{padding:20px 16px 18px;border-radius:16px}
+    .card h2{font-size:22px}
+    .card-sub{margin-bottom:14px}
+    .foot{font-size:10.5px;gap:8px;padding-top:10px}
+    .foot-left{gap:8px}
+  }
+  @media (max-width:400px){
+    .intro-meta{display:none}
+    .chips li:nth-child(n+4){display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .slide img{animation:none}
+    .slide{transition-duration:.01ms}
+  }
+  :focus-visible{outline:2px solid rgba(201,165,74,.8);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="stage" aria-hidden="true">
+  <div class="slide is-active"><img src="bg-1.jpg" srcset="bg-1-sm.jpg 900w, bg-1.jpg 1800w" sizes="100vw" alt="" fetchpriority="high" decoding="async"></div>
+  <div class="slide"><img src="bg-2.jpg" srcset="bg-2-sm.jpg 900w, bg-2.jpg 1800w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
+  <div class="slide"><img src="bg-3.jpg" srcset="bg-3-sm.jpg 900w, bg-3.jpg 1800w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
+  <div class="veil"></div>
+</div>
+
+<div class="shell">
+  <header class="masthead">
+    <div class="brand">
+      <svg class="emblem" viewBox="0 0 64 64" role="img" aria-label="شعار معهد الألسن العالي">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f2e2b6"/><stop offset=".55" stop-color="#c9a54a"/><stop offset="1" stop-color="#9c7c2e"/>
+        </linearGradient></defs>
+        <circle cx="32" cy="32" r="30" fill="none" stroke="url(#g)" stroke-width="1.1" opacity=".5"/>
+        <path d="M20.5 47V31.5a11.5 11.5 0 0 1 23 0V47" fill="none" stroke="url(#g)" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M32 26.5l2 4.3 4.7.6-3.5 3.3.9 4.6-4.1-2.3-4.1 2.3.9-4.6-3.5-3.3 4.7-.6z" fill="url(#g)"/>
+        <path d="M16.5 51.5h31" stroke="url(#g)" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-kicker">وزارة التعليم العالي</span>
+        <div class="brand-name">معهد الألسن العالي</div>
+        <span class="brand-latin">Al-Alsun Higher Institute</span>
+      </div>
+    </div>
+    <div class="stamp">
+      <b>العام الجامعي ٢٠٢٦ / ٢٠٢٧</b>
+      <span><i class="dot"></i> الفصل الدراسي الأول</span>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="intro">
+      <div class="intro-rule"></div>
+      <h1>أهلاً بك في بوابة<br><em>معهد الألسن العالي</em></h1>
+      <p>من هنا تتابع نتائجك وجدول محاضراتك وبياناتك الأكاديمية، وتتواصل مع شؤون الطلاب — بحساب واحد للطلاب وأعضاء هيئة التدريس.</p>
+      <ul class="chips">
+        <li>السياحة والفنادق</li>
+        <li>نظم المعلومات</li>
+        <li>التجارة الخارجية</li>
+        <li>إدارة الأعمال</li>
+        <li>المحاسبة</li>
+      </ul>
+      <div class="intro-meta">
+        <span>النتائج والجداول</span><i class="sep"></i>
+        <span>شؤون الطلاب</span><i class="sep"></i>
+        <span>خدمة على مدار اليوم</span>
+      </div>
+    </section>
+
+    <section class="card" id="card">
+      <div class="card-head">
+        <span class="card-eyebrow">بوابة الطلاب</span>
+        <span class="card-badge">اتصال آمن</span>
+      </div>
+      <h2>تسجيل الدخول</h2>
+      <p class="card-sub">استخدم بيانات حسابك الجامعي للدخول إلى خدماتك.</p>
+
+      <div class="tabs" role="tablist" aria-label="طريقة الدخول">
+        <button class="tab" role="tab" id="tab-email" aria-selected="true" aria-controls="f-user" data-mode="email" type="button">البريد الجامعي</button>
+        <button class="tab" role="tab" id="tab-code" aria-selected="false" aria-controls="f-user" data-mode="code" type="button">كود الطالب</button>
+      </div>
+
+      <form id="login" novalidate>
+        <div class="field" id="f-user">
+          <label for="user" id="user-label">البريد الجامعي</label>
+          <div class="control">
+            <input id="user" name="user" type="email" inputmode="email" autocomplete="username" dir="ltr" placeholder="أدخل بريدك الجامعي" aria-describedby="user-err">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>
+          </div>
+          <div class="err" id="user-err" role="alert"></div>
+        </div>
+
+        <div class="field" id="f-pass">
+          <label for="pass">كلمة المرور</label>
+          <div class="control">
+            <input id="pass" name="pass" type="password" autocomplete="current-password" dir="ltr" placeholder="••••••••" aria-describedby="pass-err">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+            <button class="eye" type="button" id="eye" aria-label="إظهار كلمة المرور" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.1"/></svg>
+            </button>
+          </div>
+          <div class="err" id="pass-err" role="alert"></div>
+        </div>
+
+        <div class="row">
+          <label class="check"><input type="checkbox" id="remember" name="remember"><span>تذكرني على هذا الجهاز</span></label>
+          <button class="link" type="button" id="forgot">نسيت كلمة المرور؟</button>
+        </div>
+
+        <button class="submit" type="submit" id="go">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="go-label">تسجيل الدخول</span>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>
+        </button>
+
+        <div class="note" id="note" role="status"></div>
+
+        <div class="hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l7.5 3.2v6c0 4.4-3.1 7.5-7.5 8.8-4.4-1.3-7.5-4.4-7.5-8.8v-6z"/></svg>
+          <span>الدخول مخصص للطلاب وأعضاء هيئة التدريس. لو حسابك جديد، فعّله من مكتب شؤون الطلاب.</span>
+        </div>
+      </form>
+
+      <div class="done">
+        <div class="done-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 13l4.5 4.5L19 7"/></svg></div>
+        <h3>تم إرسال بياناتك</h3>
+        <p>الواجهة دي نسخة تجريبية للتصميم — التحقق من الحساب هيتشغّل بعد ربط بوابة المعهد بقاعدة البيانات.</p>
+        <button class="ghost" type="button" id="back">رجوع</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-left">
+      <span>© ٢٠٢٦ معهد الألسن العالي — جميع الحقوق محفوظة</span>
+      <i class="sep"></i>
+      <span>آخر تحديث: ١١ ديسمبر ٢٠٢٦</span>
+      <i class="sep"></i>
+      <span class="ver">portal v1.0</span>
+    </div>
+    <div class="foot-left">
+      <a href="#" id="privacy">سياسة الخصوصية</a>
+      <a href="#" id="support">الدعم الفني</a>
+    </div>
+  </footer>
+</div>
+
+<dialog id="dlg-forgot">
+  <div class="dlg-body">
+    <button class="dlg-close" type="button" data-close aria-label="إغلاق">×</button>
+    <h3>استعادة كلمة المرور</h3>
+    <p>اكتب بريدك الجامعي، وهيوصلك إشعار استعادة على بريدك من شؤون الطلاب.</p>
+    <div class="field" id="f-reset">
+      <label for="reset">البريد الجامعي</label>
+      <div class="control">
+        <input id="reset" type="email" inputmode="email" dir="ltr" placeholder="أدخل بريدك الجامعي">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>
+      </div>
+      <div class="err" id="reset-err" role="alert"></div>
+    </div>
+    <div class="note" id="reset-note" role="status"></div>
+    <div class="dlg-actions" style="margin-top:6px">
+      <button class="submit" type="button" id="reset-send" style="height:44px;width:auto;padding:0 22px;font-size:13px">إرسال طلب الاستعادة</button>
+      <button class="ghost" type="button" data-close>إلغاء</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlg-support">
+  <div class="dlg-body">
+    <button class="dlg-close" type="button" data-close aria-label="إغلاق">×</button>
+    <h3>الدعم الفني</h3>
+    <p>لو واجهتك مشكلة في الدخول أو في بياناتك، راجع مكتب شؤون الطلاب بالمعهد خلال مواعيد العمل، ومعاك كود الطالب أو الرقم الجامعي.</p>
+    <p style="margin-bottom:0;color:#8f897b">ساعات العمل: من الأحد للخميس، ٩ صباحًا حتى ٢ بعد الظهر.</p>
+    <div class="dlg-actions" style="margin-top:16px"><button class="ghost" type="button" data-close>تمام</button></div>
+  </div>
+</dialog>
+
+<dialog id="dlg-privacy">
+  <div class="dlg-body">
+    <button class="dlg-close" type="button" data-close aria-label="إغلاق">×</button>
+    <h3>سياسة الخصوصية</h3>
+    <p>البوابة بتستخدم بيانات الدخول للتحقق من هويتك وعرض بياناتك الأكاديمية بس. مفيش بيانات بتتشارك مع أي جهة خارج المعهد، والجلسة بتتقفل تلقائيًا لو سبته من غير استخدام.</p>
+    <p style="margin-bottom:0;color:#8f897b">لو فعّلت "تذكرني"، بيتحفظ بريدك على جهازك بس، وكلمة المرور مش بتتحفظ أبدًا.</p>
+    <div class="dlg-actions" style="margin-top:16px"><button class="ghost" type="button" data-close>تمام</button></div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* background slideshow */
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  if (slides.length > 1 && !reduce) {
+    var i = 0;
+    setInterval(function(){
+      slides[i].classList.remove('is-active');
+      i = (i + 1) % slides.length;
+      slides[i].classList.add('is-active');
+    }, 7000);
+  }
+
+  /* tabs: email / student code */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var userInput = document.getElementById('user');
+  var userLabel = document.getElementById('user-label');
+  var userField = document.getElementById('f-user');
+  var userErr = document.getElementById('user-err');
+  var mode = 'email';
+
+  function setMode(next){
+    mode = next;
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', String(t.dataset.mode === next)); });
+    userField.classList.remove('invalid');
+    userErr.textContent = '';
+    if (next === 'email') {
+      userLabel.textContent = 'البريد الجامعي';
+      userInput.type = 'email';
+      userInput.setAttribute('inputmode','email');
+      userInput.setAttribute('autocomplete','username');
+      userInput.placeholder = 'أدخل بريدك الجامعي';
+    } else {
+      userLabel.textContent = 'كود الطالب';
+      userInput.type = 'text';
+      userInput.setAttribute('inputmode','numeric');
+      userInput.setAttribute('autocomplete','off');
+      userInput.placeholder = 'مثال: 20260012';
+    }
+    userInput.value = '';
+  }
+  tabs.forEach(function(t){ t.addEventListener('click', function(){ setMode(t.dataset.mode); }); });
+
+  /* password visibility */
+  var pass = document.getElementById('pass');
+  var eye = document.getElementById('eye');
+  var eyeOn = '<path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.1"/>';
+  var eyeOff = '<path d="M3 3l18 18"/><path d="M10.6 6.1A9.6 9.6 0 0 1 12 6c6 0 9.5 6 9.5 6a17 17 0 0 1-2.7 3.4M6.4 7.9A17 17 0 0 0 2.5 12s3.5 6 9.5 6a9.3 9.3 0 0 0 3.4-.6"/>';
+  eye.addEventListener('click', function(){
+    var show = pass.type === 'password';
+    pass.type = show ? 'text' : 'password';
+    eye.setAttribute('aria-pressed', String(show));
+    eye.setAttribute('aria-label', show ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور');
+    eye.querySelector('svg').innerHTML = show ? eyeOff : eyeOn;
+    pass.focus();
+  });
+
+  /* validation */
+  var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var passField = document.getElementById('f-pass');
+  var passErr = document.getElementById('pass-err');
+  var note = document.getElementById('note');
+  var remember = document.getElementById('remember');
+
+  function setError(field, box, msg){
+    if (msg) { field.classList.add('invalid'); box.textContent = msg; }
+    else { field.classList.remove('invalid'); box.textContent = ''; }
+    return !msg;
+  }
+
+  function validUser(){
+    var v = userInput.value.trim();
+    if (!v) return setError(userField, userErr, mode === 'email' ? 'اكتب البريد الجامعي الأول.' : 'اكتب كود الطالب الأول.');
+    if (mode === 'email' && !emailRe.test(v)) return setError(userField, userErr, 'صيغة البريد مش صحيحة — مثال: name@alsun.edu.eg');
+    if (mode === 'code' && !/^\d{6,12}$/.test(v)) return setError(userField, userErr, 'كود الطالب أرقام بس، من ٦ لـ ١٢ خانة.');
+    return setError(userField, userErr, '');
+  }
+  function validPass(){
+    var v = pass.value;
+    if (!v) return setError(passField, passErr, 'اكتب كلمة المرور.');
+    if (v.length < 6) return setError(passField, passErr, 'كلمة المرور قصيرة — ٦ أحرف على الأقل.');
+    return setError(passField, passErr, '');
+  }
+  userInput.addEventListener('input', function(){ if (userField.classList.contains('invalid')) validUser(); });
+  pass.addEventListener('input', function(){ if (passField.classList.contains('invalid')) validPass(); });
+
+  pass.addEventListener('keyup', function(e){
+    var caps = e.getModifierState && e.getModifierState('CapsLock');
+    if (caps) { note.textContent = 'مفتاح Caps Lock شغّال — الحروف هتتكتب كبيرة.'; note.classList.add('show'); }
+    else if (note.textContent.indexOf('Caps') === 0) { note.classList.remove('show'); note.textContent = ''; }
+  });
+
+  /* submit */
+  var form = document.getElementById('login');
+  var go = document.getElementById('go');
+  var card = document.getElementById('card');
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    note.classList.remove('show');
+    var okUser = validUser(), okPass = validPass();
+    if (!okUser) { userInput.focus(); return; }
+    if (!okPass) { pass.focus(); return; }
+
+    go.classList.add('loading');
+    go.disabled = true;
+    document.getElementById('go-label').textContent = 'جارٍ التحقق…';
+
+    setTimeout(function(){
+      go.classList.remove('loading');
+      go.disabled = false;
+      document.getElementById('go-label').textContent = 'تسجيل الدخول';
+      if (remember.checked) {
+        try { localStorage.setItem('alsun.remember', userInput.value.trim()); } catch (err) {}
+      } else {
+        try { localStorage.removeItem('alsun.remember'); } catch (err) {}
+      }
+      card.classList.add('is-done');
+    }, 1200);
+  });
+
+  document.getElementById('back').addEventListener('click', function(){
+    card.classList.remove('is-done');
+    pass.value = '';
+    pass.type = 'password';
+    eye.setAttribute('aria-pressed','false');
+    eye.setAttribute('aria-label','إظهار كلمة المرور');
+    eye.querySelector('svg').innerHTML = eyeOn;
+  });
+
+  /* remembered email */
+  try {
+    var saved = localStorage.getItem('alsun.remember');
+    if (saved) { userInput.value = saved; remember.checked = true; }
+  } catch (err) {}
+
+  /* dialogs */
+  function open(id){ var d = document.getElementById(id); if (d && d.showModal) d.showModal(); }
+  document.getElementById('forgot').addEventListener('click', function(){ open('dlg-forgot'); });
+  document.getElementById('support').addEventListener('click', function(e){ e.preventDefault(); open('dlg-support'); });
+  document.getElementById('privacy').addEventListener('click', function(e){ e.preventDefault(); open('dlg-privacy'); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-close]'), function(b){
+    b.addEventListener('click', function(){ var d = b.closest('dialog'); if (d) d.close(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('dialog'), function(d){
+    d.addEventListener('click', function(e){ if (e.target === d) d.close(); });
+  });
+
+  /* forgot password */
+  var reset = document.getElementById('reset');
+  var resetField = document.getElementById('f-reset');
+  var resetErr = document.getElementById('reset-err');
+  var resetNote = document.getElementById('reset-note');
+  document.getElementById('reset-send').addEventListener('click', function(){
+    var v = reset.value.trim();
+    if (!v || !emailRe.test(v)) { setError(resetField, resetErr, 'اكتب بريد جامعي صحيح الأول.'); reset.focus(); return; }
+    setError(resetField, resetErr, '');
+    resetNote.textContent = 'تم تسجيل الطلب. لو البريد مسجل عندنا، هيوصلك إشعار من شؤون الطلاب خلال يوم عمل — الخدمة دي هتشتغل تلقائي بعد ربط السيرفر.';
+    resetNote.classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>
